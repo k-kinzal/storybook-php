@@ -8,7 +8,7 @@
     "packages": [
         {
             "name": "cakephp/core",
-            "version": "5.4.4",
+            "version": "5.4.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/cakephp/core.git",
@@ -72,7 +72,7 @@
                 "source": "https://github.com/cakephp/core"
             },
             "time": "2026-08-24T11:32:41+00:00",
-            "published-time": "2026-11-01T00:48:43+00:00"
+            "published-time": "2026-11-22T18:53:51+00:00"
         },
         {
             "name": "cakephp/utility",
