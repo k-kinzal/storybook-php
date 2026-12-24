@@ -114,6 +114,11 @@
       matchDepNames: ["pnpm"],
       groupName: "pnpm",
     },
+    {
+      description: "The VRT container image has to match the Playwright npm version of the examples, so bump both at once",
+      matchDepNames: ["playwright", "mcr.microsoft.com/playwright"],
+      groupName: "playwright",
+    },
 
     {
       description: "Automerge patch and digest updates",
@@ -142,6 +147,16 @@
       matchStrings: [
         '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+version: "?(?<currentValue>[^"\\s]+)"?',
       ],
+    },
+    {
+      customType: "regex",
+      description: "Playwright Docker image the VRT runner pulls; Playwright refuses to connect when it differs from the npm version",
+      managerFilePatterns: ["/^examples/_shared/vrt-environment\\.json$/"],
+      matchStrings: [
+        '"image":\\s*"(?<depName>mcr\\.microsoft\\.com/playwright):(?<currentValue>v[^@"]+)@(?<currentDigest>sha256:[a-f0-9]+)"',
+      ],
+      datasourceTemplate: "docker",
+      versioningTemplate: "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-(?<compatibility>.+)$",
     },
   ],
 }
